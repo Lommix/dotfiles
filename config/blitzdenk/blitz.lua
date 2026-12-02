@@ -17,17 +17,15 @@ require("permissions")
 require("commands")
 local agents = require("subagents")
 local prompts = require("prompts")
-local tools = require("tools")
 local models = require("provider")
 
 ---------------------------------------------------------------------------------------------------
 --- Model configuration
 ---------------------------------------------------------------------------------------------------
 --- defaults
-local default_model = models.ds_flash
 blitz.set_read_image_max(1024, 1024)
 blitz.set_compact_edge(300000)
-blitz.set_agent_model(blitz.AGENT_GENERAL, default_model)
+blitz.set_agent_model(blitz.AGENT_GENERAL, models.default_model)
 blitz.set_agent_effort(blitz.AGENT_GENERAL, "max")
 blitz.set_prompt(blitz.AGENT_GENERAL, prompts.system)
 
@@ -132,6 +130,7 @@ blitz.set_agent_tools(blitz.AGENT_GENERAL, {
 
 blitz.set_agent_subagents(blitz.AGENT_GENERAL, {
 	-- blitz.AGENT_GENERAL,
+	agents.researcher_id,
 })
 
 ---------------------------------------------------------------------------------------------------

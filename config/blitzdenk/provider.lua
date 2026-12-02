@@ -106,6 +106,12 @@ M.kimi = blitz.add_model({
 	vision = true,
 })
 
+M.hy4_flash = blitz.add_model({
+	name = "hy4-flash",
+	provider = M.provider.opencode,
+	vision = true,
+})
+
 M.ds_new_flash = blitz.add_model({
 	-- name = "deepseek/deepseek-v4.1-flash-1017",
 	-- provider = M.provider.orouter,
@@ -151,6 +157,6 @@ M.qwen_38_flash = blitz.add_model({
 	vision = true,
 })
 
-M.default_model = M.ds_flash
+M.default_model = M.hy4_flash
 
 return M
