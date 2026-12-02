@@ -15,7 +15,7 @@ require("draw")
 require("voice")
 require("permissions")
 require("commands")
-
+local agents = require("subagents")
 local prompts = require("prompts")
 local tools = require("tools")
 local models = require("provider")
@@ -24,7 +24,7 @@ local models = require("provider")
 --- Model configuration
 ---------------------------------------------------------------------------------------------------
 --- defaults
-local default_model = models.glm_flash
+local default_model = models.ds_flash
 blitz.set_read_image_max(1024, 1024)
 blitz.set_compact_edge(300000)
 blitz.set_agent_model(blitz.AGENT_GENERAL, default_model)
@@ -39,11 +39,11 @@ blitz.bind("<C-l>", function()
 	blitz.push_notification("big D mode")
 	blitz.set_agent_effort(blitz.AGENT_GENERAL, "max")
 	blitz.set_agent_model(blitz.AGENT_GENERAL, models.ds_flash, true)
-	blitz.set_agent_model(M.builder_id, models.ds_flash, true)
-	blitz.set_agent_model(M.reviewer_id, models.ds_flash, true)
-	blitz.set_agent_model(M.researcher_id, models.ds_flash, true)
-	blitz.set_agent_model(M.prose_reviewer_id, models.ds_flash, true)
-	blitz.set_agent_model(M.orchistrator_id, models.ds_flash, true)
+	blitz.set_agent_model(agents.builder_id, models.ds_flash, true)
+	blitz.set_agent_model(agents.reviewer_id, models.ds_flash, true)
+	blitz.set_agent_model(agents.researcher_id, models.ds_flash, true)
+	blitz.set_agent_model(agents.prose_reviewer_id, models.ds_flash, true)
+	blitz.set_agent_model(agents.orchistrator_id, models.ds_flash, true)
 end, "Big-D")
 
 blitz.bind("<C-o>", function()
@@ -51,40 +51,40 @@ blitz.bind("<C-o>", function()
 	blitz.push_notification("big Q mode")
 	blitz.set_agent_effort(blitz.AGENT_GENERAL, "high")
 	blitz.set_agent_model(blitz.AGENT_GENERAL, models.qwen_38, true)
-	blitz.set_agent_model(M.builder_id, models.qwen_38, true)
-	blitz.set_agent_model(M.reviewer_id, models.qwen_38, true)
-	blitz.set_agent_model(M.researcher_id, models.qwen_38, true)
-	blitz.set_agent_model(M.prose_reviewer_id, models.qwen_38, true)
+	blitz.set_agent_model(agents.builder_id, models.qwen_38, true)
+	blitz.set_agent_model(agents.reviewer_id, models.qwen_38, true)
+	blitz.set_agent_model(agents.researcher_id, models.qwen_38, true)
+	blitz.set_agent_model(agents.prose_reviewer_id, models.qwen_38, true)
 end, "Big-Q")
 
 blitz.bind("<C-q>", function()
 	blitz.push_notification("big free mode")
 	blitz.set_agent_effort(blitz.AGENT_GENERAL, "max")
 	blitz.set_agent_model(blitz.AGENT_GENERAL, models.step, true)
-	blitz.set_agent_model(M.builder_id, models.step, true)
-	blitz.set_agent_model(M.reviewer_id, models.step, true)
-	blitz.set_agent_model(M.researcher_id, models.step, true)
+	blitz.set_agent_model(agents.builder_id, models.step, true)
+	blitz.set_agent_model(agents.reviewer_id, models.step, true)
+	blitz.set_agent_model(agents.researcher_id, models.step, true)
 end, "Big-Z")
 
 blitz.bind("<C-e>", function()
 	blitz.push_notification("big Z mode")
 	blitz.set_agent_effort(blitz.AGENT_GENERAL, "max")
-	blitz.set_agent_model(blitz.AGENT_GENERAL, models.glm, true)
-	blitz.set_agent_model(M.builder_id, models.glm, true)
-	blitz.set_agent_model(M.reviewer_id, models.glm, true)
-	blitz.set_agent_model(M.researcher_id, models.glm, true)
-	blitz.set_agent_model(M.prose_reviewer_id, models.glm, true)
+	blitz.set_agent_model(blitz.AGENT_GENERAL, models.kimi, true)
+	blitz.set_agent_model(agents.builder_id, models.kimi, true)
+	blitz.set_agent_model(agents.reviewer_id, models.kimi, true)
+	blitz.set_agent_model(agents.researcher_id, models.kimi, true)
+	blitz.set_agent_model(agents.prose_reviewer_id, models.kimi, true)
 end, "Big-Z")
 
 blitz.bind("<C-g>", function()
 	blitz.push_notification("big M mode")
 	blitz.set_agent_effort(blitz.AGENT_GENERAL, "max")
-	blitz.set_agent_model(blitz.AGENT_GENERAL, models.hy4, true)
-	blitz.set_agent_model(M.builder_id, models.hy4, true)
-	blitz.set_agent_model(M.reviewer_id, models.hy4, true)
-	blitz.set_agent_model(M.researcher_id, models.hy4, true)
-	blitz.set_agent_model(M.prose_reviewer_id, models.hy4, true)
-	blitz.set_agent_model(M.orchistrator_id, models.hy4, true)
+	blitz.set_agent_model(blitz.AGENT_GENERAL, models.glm, true)
+	blitz.set_agent_model(agents.builder_id, models.glm, true)
+	blitz.set_agent_model(agents.reviewer_id, models.glm, true)
+	blitz.set_agent_model(agents.researcher_id, models.glm, true)
+	blitz.set_agent_model(agents.prose_reviewer_id, models.glm, true)
+	blitz.set_agent_model(agents.orchistrator_id, models.glm, true)
 end, "Big-X")
 
 ---------------------------------------------------------------------------------------------------
@@ -130,6 +130,10 @@ blitz.set_agent_tools(blitz.AGENT_GENERAL, {
 	-- tools.web_search,
 })
 
+blitz.set_agent_subagents(blitz.AGENT_GENERAL, {
+	-- blitz.AGENT_GENERAL,
+})
+
 ---------------------------------------------------------------------------------------------------
 --- binds
 ---------------------------------------------------------------------------------------------------
@@ -156,94 +160,6 @@ blitz.add_command("effort", function()
 	end)
 end, "set effort level")
 
--------------------------------------------------------------------------------------------------
---- Sub agent devs
--------------------------------------------------------------------------------------------------
-M.researcher_id = blitz.add_agent({
-	name = "researcher",
-	description = [[
-Answers questions by reading code, files, docs, or the web. Locates
-definitions, symbols, paths, and patterns; reports facts, never opinions
-on code quality. Can search the web. Not for finding bugs in written code; use code-reviewer.
-]],
-	prompt = prompts.explore,
-	effort = "medium",
-	model = default_model,
-	tools = {
-		blitz.tools.BASH,
-		blitz.tools.READ,
-		tools.web_fetch,
-		tools.web_search,
-	},
-})
-
-M.reviewer_id = blitz.add_agent({
-	name = "code-reviewer",
-	description = [[
-Finds bugs, logic errors, edge cases, and correctness issues in code that
-was just written or changed: a diff, a function, a module, or a PR.
-Read-only; reports findings, never edits.
-]],
-	prompt = prompts.review,
-	effort = "high",
-	model = default_model,
-	tools = {
-		blitz.tools.READ,
-		blitz.tools.BASH,
-	},
-})
-
-M.builder_id = blitz.add_agent({
-	name = "builder",
-	description = "Implements one approved slice of a spec inside a fixed write set. No user contact, no subagents.",
-	prompt = prompts.builder,
-	effort = "high",
-	model = default_model,
-	tools = {
-		blitz.tools.BASH,
-		blitz.tools.READ,
-		blitz.tools.WRITE,
-		blitz.tools.EDIT,
-	},
-})
-
-M.prose_reviewer_id = blitz.add_agent({
-	name = "prose-reviewer",
-	description = [[
-Finds AI slop, structural tells, and hollow claims in text meant for people:
-docs, website copy, posts, emails, READMEs. Reviews English and German.
-Read-only; reports findings, never edits. Do not use for conversation or
-code review.
-]],
-	prompt = prompts.prose_review,
-	effort = "max",
-	model = default_model,
-	clean = true,
-	skills = false,
-	in_agent_tool = false,
-	tools = {
-		blitz.tools.READ,
-		blitz.tools.BASH,
-	},
-})
-
-M.orchistrator_id = blitz.add_agent({
-	name = "lead",
-	description = "The team leader will handle big tasks by working his own team of agents.",
-	prompt = prompts.orchistrate,
-	effort = "max",
-	model = models.glm_flash,
-	in_agent_tool = false,
-	tools = {
-		blitz.toolsets.BASH_BACKGROUND,
-		blitz.toolsets.SUBAGENTS,
-		blitz.tools.READ,
-		blitz.tools.WRITE,
-		blitz.tools.EDIT,
-		blitz.tools.ASK,
-	},
-})
-
 blitz.add_command("ultramode", function(rem)
 	if rem == "" then
 		blitz.push_notification("ultramode needs a task")
@@ -252,7 +168,7 @@ blitz.add_command("ultramode", function(rem)
 
 	local id = blitz.agent.spawn({
 		prompt = rem,
-		agent_type = M.orchistrator_id,
+		agent_type = agents.orchistrator_id,
 		task = "Leader",
 	})
 	if id == nil then

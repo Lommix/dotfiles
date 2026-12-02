@@ -95,8 +95,14 @@ M.glm_flash = blitz.add_model({
 })
 
 M.glm = blitz.add_model({
-	name = "glm-5.4",
-	provider = M.provider.zai,
+	name = "glm-5.3",
+	provider = M.provider.opencode,
+	vision = false,
+})
+
+M.kimi = blitz.add_model({
+	name = "kimi-k3.1-pro",
+	provider = M.provider.opencode,
 	vision = true,
 })
 
@@ -144,5 +150,7 @@ M.qwen_38_flash = blitz.add_model({
 	provider = M.provider.opencode,
 	vision = true,
 })
+
+M.default_model = M.ds_flash
 
 return M
