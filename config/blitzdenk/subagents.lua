@@ -80,7 +80,7 @@ M.orchistrator_id = blitz.add_agent({
 	description = "The team leader will handle big tasks by working his own team of agents.",
 	prompt = prompts.orchistrate,
 	effort = "max",
-	model = models.glm_flash,
+	model = models.kimi,
 	in_agent_tool = false,
 	tools = {
 		blitz.toolsets.BASH_BACKGROUND,
@@ -90,6 +90,12 @@ M.orchistrator_id = blitz.add_agent({
 		blitz.tools.EDIT,
 		blitz.tools.ASK,
 	},
+})
+
+blitz.set_agent_subagents(M.orchistrator_id, {
+	M.researcher_id,
+	M.builder_id,
+	M.reviewer_id,
 })
 
 return M
