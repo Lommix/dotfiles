@@ -14,11 +14,14 @@ return {
 			keymaps = {
 				["<CR>"] = {
 					callback = function()
+						if require("lommix.oil_audio").toggle() then
+							return
+						end
 						if not require("lommix.oil_image").open() then
 							require("oil.actions").select.callback()
 						end
 					end,
-					desc = "open file or preview image",
+					desc = "open file, preview image, or play audio",
 				},
 				["p"] = {
 					callback = function()
